@@ -1,0 +1,40 @@
+meta {
+  name: Chuyển văn bản thành giọng nói (với Google Gemini)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{URL}}/gemini/v1beta/models/{{model}}:generateContent
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "contents": [{
+      "parts": [
+        {"text": "Say cheerfully: Have a wonderful day!"}
+      ]
+    }],
+    "generationConfig": {
+        "responseModalities": ["AUDIO"],
+        "speechConfig": {
+          "voiceConfig": {
+            "prebuiltVoiceConfig": {
+              "voiceName": "Kore"
+            }
+          }
+        }
+    }
+  }
+}
+
+vars:pre-request {
+  model: gemini-2.5-flash-preview-tts
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
