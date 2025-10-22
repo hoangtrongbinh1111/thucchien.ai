@@ -1,0 +1,31 @@
+meta {
+  name: Tạo video
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{URL}}/gemini/v1beta/{{veo-3-fast}}:predictLongRunning
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "instances": [{
+      "prompt": "A cinematic shot of a baby raccoon wearing a tiny cowboy hat, riding a miniature pony through a field of daisies at sunset.",
+      "image": null
+    }],
+    "parameters": {
+      "negativePrompt": "blurry, low quality",
+      "aspectRatio": "16:9",
+      "resolution": "720p",
+      "personGeneration": "allow_all"
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

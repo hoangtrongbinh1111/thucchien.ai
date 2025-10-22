@@ -1,0 +1,20 @@
+meta {
+  name: Kiểm tra trạng thái video
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{URL}}/gemini/v1beta/{{operation_name}}
+  body: none
+  auth: inherit
+}
+
+vars:pre-request {
+  operation_name: 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
