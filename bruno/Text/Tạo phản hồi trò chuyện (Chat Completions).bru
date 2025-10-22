@@ -35,3 +35,105 @@ settings {
   encodeUrl: true
   timeout: 0
 }
+
+docs {
+  # 🧩 Cấu trúc yêu cầu (Request Body)
+  
+  ### **messages**
+  - **Loại:** `array`  
+  - **Bắt buộc:** ✅  
+  - **Mô tả:** Một danh sách các đối tượng *message* mô tả cuộc hội thoại cho đến thời điểm hiện tại.
+  
+  ---
+  
+  ### **model**
+  - **Loại:** `string`  
+  - **Bắt buộc:** ✅  
+  - **Mô tả:** ID của mô hình sẽ sử dụng.  
+    → Xem danh sách các mô hình được hỗ trợ trong trang hướng dẫn.
+  
+  ---
+  
+  ### **max_tokens**
+  - **Loại:** `integer`  
+  - **Mô tả:** Số lượng token tối đa được tạo ra trong phần hoàn thành.
+  
+  ---
+  
+  ### **n**
+  - **Loại:** `integer`  
+  - **Mặc định:** `1`  
+  - **Mô tả:** Số lượng lựa chọn hoàn thành cần tạo cho mỗi tin nhắn đầu vào.
+  
+  ---
+  
+  ### **seed**
+  - **Loại:** `integer`  
+  - **Mô tả:** Nếu được chỉ định, hệ thống sẽ cố gắng trả về kết quả có tính **xác định (deterministic)**.
+  
+  ---
+  
+  ### **stream**
+  - **Loại:** `boolean`  
+  - **Mặc định:** `false`  
+  - **Mô tả:**  
+    Nếu đặt là `true`, các **delta message** từng phần sẽ được gửi, giống như trong ChatGPT.
+  
+  ---
+  
+  ### **temperature**
+  - **Loại:** `number`  
+  - **Giá trị:** `0 → 2`  
+  - **Mô tả:**  
+    Giá trị cao hơn (ví dụ: `0.8`) làm đầu ra ngẫu nhiên hơn,  
+    Giá trị thấp hơn (ví dụ: `0.2`) làm đầu ra tập trung và xác định hơn.
+  
+  ---
+  
+  ### **top_p**
+  - **Loại:** `number`  
+  - **Mô tả:**  
+    Một phương pháp thay thế cho *temperature sampling*, gọi là **nucleus sampling**.  
+    Mô hình sẽ xem xét các token chiếm tổng xác suất trong phạm vi `top_p`.  
+    → Ví dụ: `0.1` nghĩa là chỉ xem xét 10% token có xác suất cao nhất.
+  
+  ---
+  
+  # 📤 Cấu trúc phản hồi (Response Body)
+  
+  API sẽ trả về một đối tượng JSON với cấu trúc như sau:
+  
+  ---
+  
+  ## **Đối tượng ChatCompletion**
+  
+  | Thuộc tính | Kiểu dữ liệu | Mô tả |
+  |-------------|--------------|-------|
+  | `id` | `string` | Định danh duy nhất cho yêu cầu hoàn thành. |
+  | `choices` | `array` | Danh sách các lựa chọn hoàn thành. |
+  | `created` | `integer` | Thời gian Unix timestamp của thời điểm yêu cầu được tạo. |
+  | `model` | `string` | Tên mô hình đã được sử dụng. |
+  | `object` | `string` | Luôn là `chat.completion`. |
+  | `usage` | `object` | Thống kê sử dụng cho yêu cầu. |
+  
+  ---
+  
+  ## **Đối tượng Choice**
+  
+  | Thuộc tính | Kiểu dữ liệu | Mô tả |
+  |-------------|--------------|-------|
+  | `finish_reason` | `string` | Lý do mô hình ngừng tạo token (`stop`, `length`, …). |
+  | `index` | `integer` | Chỉ số của lựa chọn trong danh sách. |
+  | `message` | `object` | Đối tượng message chứa nội dung phản hồi. |
+  
+  ---
+  
+  ## **Đối tượng Usage**
+  
+  | Thuộc tính | Kiểu dữ liệu | Mô tả |
+  |-------------|--------------|-------|
+  | `completion_tokens` | `integer` | Số lượng token trong phần nội dung được tạo. |
+  | `prompt_tokens` | `integer` | Số lượng token trong phần prompt đầu vào. |
+  | `total_tokens` | `integer` | Tổng số token đã sử dụng trong yêu cầu. |
+  
+}

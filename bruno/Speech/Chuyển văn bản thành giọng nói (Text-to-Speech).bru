@@ -27,3 +27,42 @@ settings {
   encodeUrl: true
   timeout: 0
 }
+
+docs {
+  # 🔊 Cấu trúc yêu cầu (Request Body)
+  
+  ### **model**
+  - **Loại:** `string`  
+  - **Bắt buộc:** ✅  
+  - **Ví dụ:** `gemini-2.5-flash-preview-tts`  
+  - **Mô tả:**  
+    ID của mô hình **text-to-speech** sẽ được sử dụng để chuyển văn bản thành giọng nói.
+  
+  ---
+  
+  ### **input**
+  - **Loại:** `string`  
+  - **Bắt buộc:** ✅  
+  - **Mô tả:**  
+    Đoạn văn bản cần được chuyển đổi sang giọng nói.
+  
+  ---
+  
+  ### **voice**
+  - **Loại:** `string`  
+  - **Bắt buộc:** ✅  
+  - **Mô tả:**  
+    Giọng nói sẽ được sử dụng để đọc văn bản.  
+    Các tùy chọn phổ biến bao gồm:  
+    - `Zephyr`  
+    - `Puck`  
+    - `Charon`  
+    - *(và nhiều hơn nữa – xem danh sách đầy đủ trong ví dụ tương tác).*
+  
+  ---
+  
+  # 📤 Cấu trúc phản hồi (Response Body)
+  
+  Phản hồi thành công sẽ trả về **file âm thanh** chứa kết quả chuyển đổi từ văn bản sang giọng nói.
+  
+}

@@ -1,7 +1,7 @@
 meta {
   name: Tải xuống video đã hoàn thành
   type: http
-  seq: 2
+  seq: 3
 }
 
 get {
@@ -14,11 +14,46 @@ params:query {
   alt: media
 }
 
+headers {
+  x-goog-api-key: {{API_KEY}}
+}
+
 vars:pre-request {
-  video_id: 
+  video_id: sia2gbjayh1l
 }
 
 settings {
   encodeUrl: true
   timeout: 0
+}
+
+docs {
+  # ⬇️ Tải video đã được tạo
+  
+  Khi video đã **sẵn sàng**, kết quả kiểm tra trạng thái (ở **Bước 2**) sẽ trả về một **URI** chứa đường dẫn tải video.  
+  Bạn cần **trích xuất `video_id`** từ URI này để thực hiện yêu cầu tải xuống.
+  
+  ---
+  
+  # 🛣️ Tham số đường dẫn (Path Parameters)
+  
+  ### **video_id**
+  - **Loại:** `string`  
+  - **Bắt buộc:** ✅  
+  - **Mô tả:**  
+    ID của video cần tải về, được trích xuất từ `uri` ở **Bước 2**.  
+    
+  
+  ---
+  
+  # 📤 Phản hồi (Response)
+  
+  | Thuộc tính | Kiểu dữ liệu | Mô tả |
+  |-------------|--------------|-------|
+  | — | `binary` | Dữ liệu nhị phân của **file video** được tạo (thường là `video/mp4`). |
+  
+  ---
+  
+  
+  
 }
