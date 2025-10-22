@@ -38,3 +38,132 @@ settings {
   encodeUrl: true
   timeout: 0
 }
+
+docs {
+  # 🛣️ Tham số đường dẫn (Path Parameters)
+  
+  ### **model**
+  - **Loại:** `string`  
+  - **Bắt buộc:** ✅  
+  - **Ví dụ:** `gemini-2.5-flash-preview-tts`  
+  - **Mô tả:**  
+    ID của mô hình sẽ sử dụng để sinh giọng nói.
+  
+  ---
+  
+  # 🧩 Cấu trúc yêu cầu (Request Body)
+  
+  ### **contents**
+  - **Loại:** `array`  
+  - **Bắt buộc:** ✅  
+  - **Mô tả:**  
+    Nội dung của yêu cầu.
+  
+  ---
+  
+  ### **parts**
+  - **Loại:** `array`  
+  - **Bắt buộc:** ✅  
+  - **Mô tả:**  
+    Danh sách các phần của nội dung yêu cầu.
+  
+  ---
+  
+  ### **text**
+  - **Loại:** `string`  
+  - **Bắt buộc:** ✅  
+  - **Mô tả:**  
+    Prompt văn bản sẽ được chuyển thành giọng nói.
+  
+  ---
+  
+  ### **generationConfig**
+  - **Loại:** `object`  
+  - **Mô tả:**  
+    Cấu hình chung cho việc sinh nội dung.
+  
+  ---
+  
+  ### **responseModalities**
+  - **Loại:** `array`  
+  - **Giá trị hợp lệ:** `["AUDIO"]`  
+  - **Mô tả:**  
+    Xác định loại dữ liệu phản hồi là **âm thanh**.
+  
+  ---
+  
+  ### **speechConfig**
+  - **Loại:** `object`  
+  - **Mô tả:**  
+    Cấu hình dành riêng cho quá trình sinh giọng nói.
+  
+  ---
+  
+  ### **voiceConfig**
+  - **Loại:** `object`  
+  - **Mô tả:**  
+    Cấu hình cho giọng nói của một **người nói duy nhất**.
+  
+  ---
+  
+  ### **prebuiltVoiceConfig**
+  - **Loại:** `object`  
+  - **Mô tả:**  
+    Sử dụng một **giọng nói được dựng sẵn**.
+  
+  ---
+  
+  ### **voiceName**
+  - **Loại:** `string`  
+  - **Ví dụ:** `Kore`  
+  - **Mô tả:**  
+    Tên của giọng nói sẽ được sử dụng.
+  
+  ---
+  
+  ### **multiSpeakerVoiceConfig**
+  - **Loại:** `object`  
+  - **Mô tả:**  
+    Cấu hình cho **giọng nói của nhiều người nói**.
+  
+  ---
+  
+  ### **speakerVoiceConfigs**
+  - **Loại:** `array`  
+  - **Mô tả:**  
+    Danh sách cấu hình giọng nói cho từng người nói riêng biệt.
+  
+  ---
+  
+  #### **speaker**
+  - **Loại:** `string`  
+  - **Mô tả:**  
+    Tên của người nói — phải khớp với tên được đề cập trong *prompt*.
+  
+  ---
+  
+  #### **voiceConfig**
+  - **Loại:** `object`  
+  - **Mô tả:**  
+    Cấu hình giọng nói dành riêng cho người nói này.
+  
+  ---
+  
+  # 📤 Cấu trúc phản hồi (Response Body)
+  
+  Phản hồi thành công sẽ chứa **dữ liệu âm thanh được mã hóa base64**.
+  
+  ---
+  
+  ## **Đối tượng Candidate**
+  
+  | Thuộc tính | Kiểu dữ liệu | Mô tả |
+  |-------------|--------------|-------|
+  | `candidates` | `array` | Danh sách các ứng viên được tạo. |
+  | `content` | `object` | Nội dung của ứng viên. |
+  | `parts` | `array` | Danh sách các phần của nội dung. |
+  | `inlineData` | `object` | Dữ liệu âm thanh dưới dạng Base64. |
+  | `mime_type` | `string` | Loại MIME của âm thanh *(ví dụ: `audio/L16;codec=pcm;rate=24000`)*. |
+  | `data` | `string` | Dữ liệu âm thanh đã được mã hóa **Base64**. |
+  
+}

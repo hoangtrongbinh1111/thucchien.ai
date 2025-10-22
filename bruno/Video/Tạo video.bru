@@ -5,16 +5,19 @@ meta {
 }
 
 post {
-  url: {{URL}}/gemini/v1beta/{{veo-3-fast}}:predictLongRunning
+  url: {{URL}}/gemini/v1beta/models/{{veo-3-fast}}:predictLongRunning
   body: json
   auth: inherit
+}
+
+headers {
+  x-goog-api-key: {{API_KEY}}
 }
 
 body:json {
   {
     "instances": [{
-      "prompt": "A cinematic shot of a baby raccoon wearing a tiny cowboy hat, riding a miniature pony through a field of daisies at sunset.",
-      "image": null
+      "prompt": "A cinematic shot of a baby raccoon wearing a tiny cowboy hat, riding a miniature pony through a field of daisies at sunset."
     }],
     "parameters": {
       "negativePrompt": "blurry, low quality",
@@ -28,4 +31,123 @@ body:json {
 settings {
   encodeUrl: true
   timeout: 0
+}
+
+docs {
+  # 🎬 Tham số đường dẫn (Path Parameters)
+  
+  ### **model**
+  - **Loại:** `string`  
+  - **Bắt buộc:** ✅  
+  - **Mô tả:**  
+    Mô hình sẽ được sử dụng để tạo video.  
+    Hiện tại hỗ trợ các mô hình sau:
+  
+    - `veo-3.0-generate-001`  
+    - `veo-3.0-fast-generate-001`  
+    - `veo-2.0-generate-001`  
+  
+  ---
+  
+  # 🧩 Cấu trúc yêu cầu (Request Body)
+  
+  ### **instances**
+  - **Loại:** `array`  
+  - **Bắt buộc:** ✅  
+  - **Mô tả:**  
+    Danh sách các đối tượng *instance*.  
+    *Hiện tại chỉ hỗ trợ một instance cho mỗi yêu cầu.*
+  
+  ---
+  
+  ### **prompt**
+  - **Loại:** `string`  
+  - **Bắt buộc:** ✅  
+  - **Mô tả:**  
+    Mô tả chi tiết về video cần tạo.
+  
+  ---
+  
+  ### **image**
+  - **Loại:** `object`  
+  - **Mô tả:**  
+    Một hình ảnh ban đầu được dùng để tạo **hiệu ứng hoạt hình** (image-to-video).
+  
+  #### 🔹 **bytesBase64Encoded**
+  - **Loại:** `string`  
+  - **Mô tả:**  
+    Dữ liệu hình ảnh ban đầu được mã hóa **Base64**.
+  
+  #### 🔹 **mimeType**
+  - **Loại:** `string`  
+  - **Ví dụ:** `image/png`, `image/jpeg`  
+  - **Mô tả:**  
+    Loại MIME của hình ảnh ban đầu.
+  
+  ---
+  
+  ### **parameters**
+  - **Loại:** `object`  
+  - **Mô tả:**  
+    Các tham số bổ sung để kiểm soát quá trình tạo video.
+  
+  #### 🔹 **negativePrompt**
+  - **Loại:** `string`  
+  - **Mô tả:**  
+    Mô tả **những gì không nên xuất hiện** trong video.
+  
+  #### 🔹 **aspectRatio**
+  - **Loại:** `string`  
+  - **Mô tả:**  
+    Tỷ lệ khung hình của video.  
+    - Hỗ trợ:  
+      - `"16:9"` *(mặc định)*  
+      - `"9:16"` *(chỉ cho 720p)*
+  
+  #### 🔹 **durationSeconds**
+  - **Loại:** `number`  
+  - **Phạm vi:** `5 → 8`  
+  - **Mô tả:**  
+    Thời lượng video (giây).  
+    *Chỉ hỗ trợ cho Veo 2.*  
+    Mặc định: `8` giây.
+  
+  #### 🔹 **sampleCount**
+  - **Loại:** `number`  
+  - **Phạm vi:** `1 → 2`  
+  - **Mô tả:**  
+    Số lượng mẫu video cần tạo.  
+    *Chỉ hỗ trợ cho Veo 2.*  
+    Mặc định: `1`.
+  
+  #### 🔹 **resolution**
+  - **Loại:** `string`  
+  - **Mô tả:**  
+    Độ phân giải đầu ra của video.  
+    - **Veo 3:** `"720p"` *(mặc định)*, `"1080p"` *(chỉ cho 16:9)*  
+    - **Veo 2:** *Không hỗ trợ.*
+  
+  #### 🔹 **personGeneration**
+  - **Loại:** `string`  
+  - **Mô tả:**  
+    Kiểm soát việc **tạo hình ảnh con người** trong video.
+  
+    **Veo 3:**  
+    - *Text-to-video:* `"allow_all"`  
+    - *Image-to-video:* `"allow_adult"`  
+  
+    **Veo 2:**  
+    - *Text-to-video:* `"allow_all"`, `"allow_adult"`, `"dont_allow"`  
+    - *Image-to-video:* `"allow_adult"`, `"dont_allow"`
+  
+  ---
+  
+  # 📤 Cấu trúc phản hồi (Response Body)
+  
+  ### **name**
+  - **Loại:** `string`  
+  - **Mô tả:**  
+    Tên của **tác vụ (operation)** đang chạy.  
+    Dùng để **kiểm tra trạng thái sinh video ở bước tiếp theo**.  
+  
 }

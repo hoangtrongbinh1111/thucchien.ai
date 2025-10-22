@@ -27,3 +27,56 @@ settings {
   encodeUrl: true
   timeout: 0
 }
+
+docs {
+  # 🧩 Cấu trúc yêu cầu (Request Body)
+  
+  ### **messages**
+  - **Loại:** `array`  
+  - **Bắt buộc:** ✅  
+  - **Mô tả:**  
+    Một danh sách các đối tượng *message*.  
+    Tin nhắn cuối cùng nên chứa **prompt** để tạo ảnh.
+  
+  ---
+  
+  ### **model**
+  - **Loại:** `string`  
+  - **Bắt buộc:** ✅  
+  - **Ví dụ:** `gemini-2.5-flash-image-preview`  
+  - **Mô tả:**  
+    ID của mô hình đa phương thức sẽ sử dụng để sinh ảnh.
+  
+  ---
+  
+  ### **modalities**
+  - **Loại:** `array`  
+  - **Giá trị hợp lệ:** `["image"]`  
+  - **Mô tả:**  
+    Chỉ định rằng phản hồi sẽ bao gồm **dữ liệu hình ảnh**.
+  
+  ---
+  
+  # 📤 Cấu trúc phản hồi (Response Body)
+  
+  Phản hồi sẽ tương tự như **Chat Completions**,  
+  nhưng đối tượng `message` sẽ chứa thêm một mảng **images**.
+  
+  ---
+  
+  ## **Đối tượng ImageMessage**
+  
+  | Thuộc tính | Kiểu dữ liệu | Mô tả |
+  |-------------|--------------|-------|
+  | `images` | `array` | Danh sách các đối tượng hình ảnh được tạo. |
+  
+  ---
+  
+  ## **Đối tượng ImageURL**
+  
+  | Thuộc tính | Kiểu dữ liệu | Mô tả |
+  |-------------|--------------|-------|
+  | `image_url` | `object` | Đối tượng chứa URL dữ liệu base64 của ảnh. |
+  | `url` | `string` | URL dữ liệu base64 của ảnh *(ví dụ: `data:image/png;base64,...`)* |
+  
+}

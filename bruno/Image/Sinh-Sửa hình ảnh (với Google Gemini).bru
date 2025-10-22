@@ -29,3 +29,96 @@ settings {
   encodeUrl: true
   timeout: 0
 }
+
+docs {
+  # 🧩 Cấu trúc yêu cầu (Request Body)
+  
+  ### **contents**
+  - **Loại:** `array`  
+  - **Bắt buộc:** ✅  
+  - **Mô tả:** Nội dung của yêu cầu.
+  
+  ---
+  
+  ### **parts**
+  - **Loại:** `array`  
+  - **Bắt buộc:** ✅  
+  - **Mô tả:**  
+    Danh sách các phần trong nội dung.  
+    Phần tử đầu tiên nên là **prompt văn bản**.
+  
+  ---
+  
+  ### **text**
+  - **Loại:** `string`  
+  - **Bắt buộc:** ✅  
+  - **Mô tả:** Prompt văn bản mô tả hình ảnh cần tạo.
+  
+  ---
+  
+  ### **inline_data**
+  - **Loại:** `string`  
+  - **Mô tả:**  
+    Dữ liệu hình ảnh được mã hóa **Base64** *(nếu có)*.  
+    → Tham khảo hướng dẫn về cách truyền dữ liệu hình ảnh.
+  
+  ---
+  
+  ### **mime_type**
+  - **Loại:** `string`  
+  - **Ví dụ:** `image/png`, `image/jpeg`  
+  - **Mô tả:** Loại MIME của hình ảnh.
+  
+  ---
+  
+  ### **data**
+  - **Loại:** `string`  
+  - **Mô tả:** Dữ liệu hình ảnh được mã hóa **Base64**.
+  
+  ---
+  
+  ### **generationConfig**
+  - **Loại:** `object`  
+  - **Mô tả:** Cấu hình chung cho quá trình sinh nội dung.
+  
+  ---
+  
+  ### **imageConfig**
+  - **Loại:** `object`  
+  - **Mô tả:** Cấu hình dành riêng cho việc sinh hình ảnh.
+  
+  ---
+  
+  ### **aspectRatio**
+  - **Loại:** `string`  
+  - **Mô tả:** Tỷ lệ khung hình của hình ảnh được tạo.  
+  - **Giá trị được hỗ trợ:**
+  
+  #### 📐 **Landscape**
+  - `21:9`, `16:9`, `4:3`, `3:2`
+  
+  #### 🟦 **Square**
+  - `1:1`
+  
+  #### 🧍 **Portrait**
+  - `9:16`, `3:4`, `2:3`
+  
+  #### 🔲 **Flexible**
+  - `5:4`, `4:5`
+  
+  ---
+  
+  # 📤 Cấu trúc phản hồi (Response Body)
+  
+  ## **Đối tượng Candidate**
+  
+  | Thuộc tính | Kiểu dữ liệu | Mô tả |
+  |-------------|--------------|-------|
+  | `candidates` | `array` | Danh sách các ứng viên được mô hình tạo ra. |
+  | `content` | `object` | Nội dung của ứng viên. |
+  | `parts` | `array` | Danh sách các phần trong nội dung. |
+  | `inlineData` | `object` | Dữ liệu hình ảnh dưới dạng Base64. |
+  | `mimeType` | `string` | Loại MIME của hình ảnh (ví dụ: `image/png`). |
+  | `data` | `string` | Dữ liệu hình ảnh đã được mã hóa Base64. |
+  
+}

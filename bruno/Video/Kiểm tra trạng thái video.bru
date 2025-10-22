@@ -1,7 +1,7 @@
 meta {
   name: Kiểm tra trạng thái video
   type: http
-  seq: 1
+  seq: 2
 }
 
 get {
@@ -10,11 +10,48 @@ get {
   auth: inherit
 }
 
+headers {
+  x-goog-api-key: {{API_KEY}}
+}
+
 vars:pre-request {
-  operation_name: 
+  operation_name: models/veo-3.0-fast-generate-001/operations/xos5h0h9m4zc
 }
 
 settings {
   encodeUrl: true
   timeout: 0
+}
+
+docs {
+  # 🔁 Kiểm tra trạng thái tạo video
+  
+  Sau khi gửi yêu cầu tạo video (Bước 1),  
+  sử dụng **operation_name** (tên tác vụ nhận được) để truy vấn API và kiểm tra xem video đã được tạo xong hay chưa.  
+  Bạn cần **lặp lại yêu cầu này định kỳ** cho đến khi nhận được trạng thái **hoàn tất** (`done = true`).
+  
+  ---
+  
+  # 🛣️ Tham số đường dẫn (Path Parameters)
+  
+  ### **operation_name**
+  - **Loại:** `string`  
+  - **Bắt buộc:** ✅  
+  - **Mô tả:**  
+    Tên của tác vụ cần kiểm tra trạng thái.
+  
+  ---
+  
+  # 📤 Cấu trúc phản hồi (Response Body)
+  
+  ## **Đối tượng OperationStatus**
+  
+  | Thuộc tính | Kiểu dữ liệu | Mô tả |
+  |-------------|--------------|-------|
+  | `name` | `string` | Tên đầy đủ của tác vụ. |
+  | `done` | `boolean` | Trạng thái của tác vụ — `true` nếu đã hoàn tất, `false` nếu đang xử lý. |
+  | `response` | `object` | Kết quả trả về khi `done = true`. |
+  | `uri` | `string` | Đường dẫn URI đến **file video** đã được tạo. |
+  
+  ---
 }
