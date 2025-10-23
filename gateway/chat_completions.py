@@ -4,7 +4,7 @@ import base64
 
 # --- Cấu hình ---
 AI_API_BASE = "https://api.thucchien.ai/v1"
-AI_API_KEY = "sk-s5Rv2gQ8VqeDKmXlmJlNdw" # Thay bằng API key của bạn
+AI_API_KEY = "sk-MWqNG8IWb_HXSaANLAq5bg" # Thay bằng API key của bạn
 IMAGE_SAVE_PATH = "./images/generated_chat_image.png"
 
 # --- Bước 1: Gọi API để tạo hình ảnh ---
@@ -14,11 +14,11 @@ headers = {
   "Authorization": f"Bearer {AI_API_KEY}"
 }
 data = {
-  "model": "gemini-2.5-flash-image-preview",
+  "model": "gemini-2.5-pro",
   "messages": [
       {
           "role": "user",
-          "content": "A futuristic cityscape at sunset, with flying cars and neon lights. High resolution, photorealistic, 8k"
+          "content": "Hãy viết lại mô tả sau: Gồm 6 panel, sử dụng hình ảnh màu u tối, tạo cảm giác nguy hiểm, sợ hãi. Hướng tới đối tượng là moi người, nâng cao nhận thức, giới thiệu rõ các tác hại và hướng dẫn để tự giải thoát."
       }
   ]
 }

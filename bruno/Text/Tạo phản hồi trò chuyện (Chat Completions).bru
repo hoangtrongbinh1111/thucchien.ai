@@ -12,15 +12,15 @@ post {
 
 body:json {
   {
-    "model": {{model-flash}},
+    "model": "{{model-flash}}",
     "messages": [
       {
         "role": "system",
-        "content": "Bạn là một trợ lý ảo"
+        "content": "Bạn là phiên dịch viên từ tiếng Việt sang tiếng Anh"
       },
       {
         "role": "user",
-        "content": "Hãy viết một câu giới thiệu về Học viện Kỹ thuật quân sự."
+        "content": "Thiết kế một tờ gấp (flyer) A4 gấp ba, chủ đề tuyên truyền nâng cao nhận thức về tác hại, hậu quả của chất kích thích (như ma tuý, rượu bia...) cho cộng đồng tại các điểm du lịch, bệnh viện, nơi công cộng. Sản phẩm đầu ra là file thiết kế (PDF/JPG) đúng chuẩn in flyer A4 ba mảnh (mỗi mảnh ~10x21cm). Sản phẩm là hoàn toàn sáng tạo mới với AI thông qua AI API được cung cấp, đáp ứng đủ yêu cầu của đề, phù hợp quy định pháp lý và giáo dục, không cover hay sáng tác từ một sản phẩm có sẵn. Bối cảnh: Tờ gấp này sẽ được phát tại các điểm công cộng, bệnh viện lớn, điểm du lịch, khách sạn trong chiến dịch truyền thông cộng đồng phòng, chống chất kích thích năm 2025. Nội dung: Việc sử dụng các chất kích thích (ma tuý, rượu bia, …) dẫn tới nhiều hệ quả tiêu cực đối với cá nhân và cộng đồng. BTC mong muốn sáng tạo nội dung gần gũi, cảm xúc, truyền cảm hứng để giáo dục, cảnh báo, phòng ngừa."
       }
     ]
   }

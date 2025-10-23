@@ -3,7 +3,7 @@ from pathlib import Path
 
 # --- Cấu hình ---
 AI_API_BASE = "https://api.thucchien.ai"
-AI_API_KEY = "sk-s5Rv2gQ8VqeDKmXlmJlNdw" # Thay bằng API key của bạn
+AI_API_KEY = "sk-MWqNG8IWb_HXSaANLAq5bg" # Thay bằng API key của bạn
 
 # --- Thực thi ---
 client = OpenAI(

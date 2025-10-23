@@ -25,7 +25,7 @@ class VeoVideoGenerator:
   """Complete Veo video generation client using LiteLLM proxy."""
   
   def __init__(self, base_url: str = "https://api.thucchien.ai/gemini/v1beta", 
-               api_key: str = "sk-s5Rv2gQ8VqeDKmXlmJlNdw"):
+               api_key: str = "sk-MWqNG8IWb_HXSaANLAq5bg"):
       """
       Initialize the Veo video generator.
       
@@ -275,12 +275,12 @@ def main():
   
   Configure these environment variables:
   - LITELLM_BASE_URL: Your LiteLLM proxy URL (default: https://api.thucchien.ai/gemini/v1beta)
-  - LITELLM_API_KEY: Your LiteLLM API key (default: sk-s5Rv2gQ8VqeDKmXlmJlNdw)
+  - LITELLM_API_KEY: Your LiteLLM API key (default: sk-MWqNG8IWb_HXSaANLAq5bg)
   """
   
   # Configuration from environment or defaults
   base_url = os.getenv("LITELLM_BASE_URL", "https://api.thucchien.ai/gemini/v1beta")
-  api_key = os.getenv("LITELLM_API_KEY", "sk-s5Rv2gQ8VqeDKmXlmJlNdw")
+  api_key = os.getenv("LITELLM_API_KEY", "sk-MWqNG8IWb_HXSaANLAq5bg")
   
   print("🚀 Starting Veo Video Generation Example")
   print(f"📡 Using LiteLLM proxy at: {base_url}")
